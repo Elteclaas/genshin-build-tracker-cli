@@ -17,7 +17,7 @@ Unlike full inventory scanners or complex damage optimizers, this tool gives you
   4. **Artifacts** (4-piece set, main stats, and target stats like CRIT / ER%)
 * **Actionable Terminal Summary:** Groups your showcase into characters that still need work (`📌 TO IMPROVE / FARM`), missing configs (`⚠️ NOT CONFIGURED`), and completed builds (`🟢 READY`).
 * **Custom Targets (`builds_meta.json`):** Define your own quantitative stat thresholds without relying on a rigid leaderboard.
-* **Windows One-Click Runner:** Includes `run_summary.bat` for instant execution.
+* **Windows One-Click Runner:** Includes `gbt-cli.bat` for instant execution.
 
 ---
 
