@@ -59,7 +59,7 @@ Unlike full inventory scanners or complex damage optimizers, this tool gives you
    ```bash
    python main.py
    ```
-   On Windows, you can also double-click **`run_summary.bat`**.
+   On Windows, you can also double-click **`gbt-cli.bat`**.
 
 ---
 
