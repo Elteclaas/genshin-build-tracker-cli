@@ -110,7 +110,7 @@ genshin-build-tracker-cli/
 ├── evaluator.py      # Priority progression rules (Weapon -> Level -> Talents -> Artifacts)
 ├── main.py           # Entry point & formatted terminal output
 ├── requirements.txt  # Python dependencies
-└── run_summary.bat   # Windows one-click launcher
+└── gbt-cli.bat   # Windows one-click launcher
 ```
 
 ---
