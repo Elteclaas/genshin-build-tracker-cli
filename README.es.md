@@ -110,7 +110,7 @@ genshin-build-tracker-cli/
 ├── evaluator.py      # Motor de reglas (Arma -> Nivel -> Talentos -> Artefactos)
 ├── main.py           # Archivo principal y formato del resumen en consola
 ├── requirements.txt  # Dependencias de Python
-└── run_summary.bat   # Lanzador rápido para Windows
+└── gbt-cli.bat   # Lanzador rápido para Windows
 ```
 
 ---
