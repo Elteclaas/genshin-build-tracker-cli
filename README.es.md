@@ -17,7 +17,7 @@ A diferencia de los escáneres completos de inventario o calculadoras complejas 
   4. **Artefactos** (Set de 4 piezas, estadísticas principales y metas de Crítico / Recarga)
 * **Resumen ordenado en terminal:** Separa automáticamente los personajes por mejorar (`📌 TO IMPROVE / FARM`), los que faltan por configurar (`⚠️ NOT CONFIGURED`) y los terminados (`🟢 READY`).
 * **Metas personalizadas (`builds_meta.json`):** Tú decides los umbrales numéricos exactos para cada personaje sin depender de un ranking único.
-* **Ejecución con un clic en Windows:** Incluye `run_summary.bat` para abrir el resumen directo desde el escritorio.
+* **Ejecución con un clic en Windows:** Incluye `gbt-cli.bat` para abrir el resumen directo desde el escritorio.
 
 ---
 
