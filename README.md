@@ -40,8 +40,7 @@ Unlike full inventory scanners or complex damage optimizers, this tool gives you
 
 ## 📸 Preview
 
-> *(Optional: upload a screenshot of your terminal named `preview.png` — remember to hide your UID if you prefer privacy!)*
-<!-- ![Terminal Preview](preview.png) -->
+![Terminal Preview](preview.png)
 
 ---
 
