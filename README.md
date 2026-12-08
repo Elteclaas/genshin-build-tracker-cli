@@ -21,6 +21,23 @@ Unlike full inventory scanners or complex damage optimizers, this tool gives you
 
 ---
 
+## 👥 Supported Characters (67 Pre-configured)
+
+`builds_meta.json` already includes quantitative targets for **67 popular & meta characters** (plus a `Dummy` template to easily add more):
+
+* **Top Showcase & Core Characters (20):**
+  `Arlecchino`, `Bennett`, `Chevreuse`, `Columbina`, `Fischl`, `Flins`, `Furina`, `Iansan`, `Kaedehara Kazuha`, `Kuki Shinobu`, `Mavuika`, `Nahida`, `Neuvillette`, `Raiden Shogun`, `Skirk`, `Sucrose`, `Xiangling`, `Xingqiu`, `Yelan`, `Zhongli`
+
+* **Current Meta DPS & Supports (22):**
+  `Citlali`, `Cyno`, `Durin`, `Escoffier`, `Ineffa`, `Kinich`, `Lauma`, `Linnea`, `Mitya`, `Mualani`, `Nefer`, `Nicole`, `Odette`, `Sandrone`, `Varesa`, `Varka`, `Vesna`, `Vodyanitsa`, `Wriothesley`, `Xilonen`, `Yae Miko`, `Zibai`
+
+* **Classic Favorites & Niche Picks (25):**
+  `Alhaitham`, `Alyosha`, `Beidou`, `Chasca`, `Chiori`, `Clorinde`, `Diona`, `Faruzan`, `Gaming`, `Hu Tao`, `Illuga`, `Kamisato Ayaka`, `Keqing`, `Lan Yan`, `Mona`, `Navia`, `Nilou`, `Ororon`, `Qiqi`, `Sangonomiya Kokomi`, `Shenhe`, `Xiao`, `Xianyun`, `Yaoyao`, `Yumemizuki Mizuki`
+
+> Missing a character? Feel free to add them to `builds_meta.json` or open a Pull Request!
+
+---
+
 ## 📸 Preview
 
 > *(Optional: upload a screenshot of your terminal named `preview.png` — remember to hide your UID if you prefer privacy!)*
