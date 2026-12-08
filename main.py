@@ -1,4 +1,5 @@
 import asyncio
+import sys
 import json
 import os
 from dotenv import load_dotenv
@@ -114,6 +115,7 @@ async def main():
         print(f"🟢 READY (4/4) [{len(ready_ui)}]:")
         print("  " + ", ".join(ready_ui))
 
-
 if __name__ == "__main__":
     asyncio.run(main())
+    if getattr(sys, "frozen", False):
+        input("\nPress Enter to exit...")
