@@ -21,6 +21,23 @@ A diferencia de los escáneres completos de inventario o calculadoras complejas 
 
 ---
 
+## 👥 Personajes Soportados (67 preconfigurados)
+
+`builds_meta.json` ya incluye metas cuantitativas para **67 personajes populares y del meta actual** (además de la plantilla `Dummy` para añadir más fácilmente):
+
+* **Más usados en Vitrinas y 4★ clave (20):**
+  `Arlecchino`, `Bennett`, `Chevreuse`, `Columbina`, `Fischl`, `Flins`, `Furina`, `Iansan`, `Kaedehara Kazuha`, `Kuki Shinobu`, `Mavuika`, `Nahida`, `Neuvillette`, `Raiden Shogun`, `Skirk`, `Sucrose`, `Xiangling`, `Xingqiu`, `Yelan`, `Zhongli`
+
+* **DPS y Soportes del Meta actual (22):**
+  `Citlali`, `Cyno`, `Durin`, `Escoffier`, `Ineffa`, `Kinich`, `Lauma`, `Linnea`, `Mitya`, `Mualani`, `Nefer`, `Nicole`, `Odette`, `Sandrone`, `Varesa`, `Varka`, `Vesna`, `Vodyanitsa`, `Wriothesley`, `Xilonen`, `Yae Miko`, `Zibai`
+
+* **Favoritos clásicos y opciones de nicho (25):**
+  `Alhaitham`, `Alyosha`, `Beidou`, `Chasca`, `Chiori`, `Clorinde`, `Diona`, `Faruzan`, `Gaming`, `Hu Tao`, `Illuga`, `Kamisato Ayaka`, `Keqing`, `Lan Yan`, `Mona`, `Navia`, `Nilou`, `Ororon`, `Qiqi`, `Sangonomiya Kokomi`, `Shenhe`, `Xiao`, `Xianyun`, `Yaoyao`, `Yumemizuki Mizuki`
+
+> ¿Falta algún personaje? Puedes agregarlo directamente en `builds_meta.json` o enviar un Pull Request.
+
+---
+
 ## 📸 Vista previa
 
 > *(Opcional: sube una captura de tu terminal llamada `preview.png` — recuerda tapar tu UID si prefieres privacidad).*
