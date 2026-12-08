@@ -1,7 +1,5 @@
 # ⚔️ Genshin Build Tracker CLI
 
-🌐 [Versión en Español](README.es.md)
-
 A lightweight Python CLI tool that tracks your **Genshin Impact** character build progression via **Enka.Network** and tells you exactly what to farm next.
 
 Unlike full inventory scanners or complex damage optimizers, this tool gives you an instant terminal checklist from your public Character Showcase in under 2 seconds.
@@ -15,6 +13,8 @@ Unlike full inventory scanners or complex damage optimizers, this tool gives you
   2. **Character Level**
   3. **Talents** (Normal Attack, Elemental Skill, Elemental Burst)
   4. **Artifacts** (4-piece set, main stats, and target stats like CRIT / ER%)
+* **Smart & Fair Checks:** Supports multiple valid 4-piece artifact sets per character and includes a **2% tolerance** on percentage targets (`crit_rate`, `crit_dmg`, `energy_recharge`) to avoid nitpicky failures (like `69.9 / 70`).
+* **Remembered UID Prompt:** Saves your last entered UID locally in `config.json`—just press **Enter** on future runs to reuse it, or type a new UID anytime to check another account.
 * **Actionable Terminal Summary:** Groups your showcase into characters that still need work (`📌 TO IMPROVE / FARM`), missing configs (`⚠️ NOT CONFIGURED`), and completed builds (`🟢 READY`).
 * **Custom Targets (`builds_meta.json`):** Define your own quantitative stat thresholds without relying on a rigid leaderboard.
 * **Windows One-Click Runner:** Includes `gbt-cli.bat` for instant execution.
@@ -64,18 +64,16 @@ Unlike full inventory scanners or complex damage optimizers, this tool gives you
    pip install -r requirements.txt
    ```
 
-3. **Configure your UID *(optional)*:**
-   Rename `.env.example` to `.env` and add your Genshin Impact UID:
-   ```env
-   GENSHIN_UID=your_uid_here
-   ```
-   *(If no `.env` file is found, the script will ask for your UID in the terminal).*
-
-4. **Run the tracker:**
+3. **Run the tracker:**
    ```bash
    python main.py
    ```
    On Windows, you can also double-click **`gbt-cli.bat`**.
+
+4. **Enter your UID:**
+   * On the first run, enter your Genshin Impact UID in the prompt (it will be saved locally in `config.json`, which is gitignored).
+   * On subsequent runs, press **Enter** to reuse your saved UID, or enter a new UID to switch accounts.
+   * *(Optional)* If you use `.env` (copied from `.env.example`, which defaults to `GENSHIN_UID=000000000`), replacing it with your UID or entering it in the terminal prompt will take care of it.
 
 ---
 
@@ -94,7 +92,7 @@ You can add or edit character targets in `builds_meta.json` using the official E
       "skill": 6,
       "burst": 9
     },
-    "ideal_set": "Artifact Set Name",
+    "ideal_set": ["Best 4pc Set", "Alternative 4pc Set"],
     "main_stats": {
       "sands": ["ATK%"],
       "goblet": ["Electro DMG Bonus"],
@@ -110,8 +108,9 @@ You can add or edit character targets in `builds_meta.json` using the official E
   }
 }
 ```
-* **Tip:** Set any unused stat in `target_stats` to `0` (for example `"em": 0`) to skip checking it.
-* `target_stats` checks the **final visible stat screen** (so include base 5% + ascension CRIT Rate, and exclude hidden in-combat 4-piece set buffs).
+* **Multiple valid sets:** `ideal_set` accepts either a single set string (`"Obsidian Codex"`) or a list of valid sets (`["Fragment of Harmonic Whimsy", "Gladiator's Finale"]`).
+* **Skip unused stats:** Set any unused stat in `target_stats` to `0` (for example `"em": 0`) to skip checking it.
+* **Visible screen stats:** `target_stats` checks the **final visible stat screen** (include base 5% + ascension CRIT Rate, and exclude hidden in-combat 4-piece set buffs).
 
 ---
 
@@ -119,14 +118,15 @@ You can add or edit character targets in `builds_meta.json` using the official E
 
 ```text
 genshin-build-tracker-cli/
-├── .env.example      # Example environment config
-├── .gitignore
+├── .env.example      # Example environment config (default placeholder: 000000000)
+├── .gitignore        # Ignores .env, config.json, and local Python environments
 ├── builds_meta.json  # Customizable character build targets
 ├── enka_reader.py    # Fetches & parses showcase data from Enka.Network
 ├── evaluator.py      # Priority progression rules (Weapon -> Level -> Talents -> Artifacts)
-├── main.py           # Entry point & formatted terminal output
-├── requirements.txt  # Python dependencies
-└── gbt-cli.bat   # Windows one-click launcher
+├── gbt-cli.bat       # Windows one-click launcher
+├── main.py           # Entry point, UID prompt, & formatted terminal output
+├── preview.png       # Terminal output preview
+└── requirements.txt  # Python dependencies
 ```
 
 ---

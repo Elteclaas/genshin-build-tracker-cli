@@ -24,8 +24,8 @@ def load_saved_uid() -> int | None:
             pass
 
     uid_env = os.getenv("GENSHIN_UID", "").strip()
-    if uid_env.isdigit():
-        return int(uid_env)
+    if uid_env.isdigit() and int(uid) > 0:   
+        return int(uid)
     return None
 
 
