@@ -61,12 +61,16 @@ def evaluate_character(current: dict, target: dict) -> dict:
     artifact_issues = []
     arts = current.get("artifacts", {})
 
-    # 4a. Check 4-piece Set
-    ideal_set = target.get("ideal_set", "None")
-    if ideal_set not in ("None", "N/A", ""):
-        set_pieces = arts.get("sets", {}).get(ideal_set, 0)
-        if set_pieces < 4:
-            artifact_issues.append(f"Complete 4pc {ideal_set} ({set_pieces}/4)")
+    # 4a. Check 4-piece Set (supports single string OR list of valid sets)
+    ideal_sets = target.get("ideal_set", [])
+    if isinstance(ideal_sets, str):
+        ideal_sets = [ideal_sets]
+    ideal_sets = [s for s in ideal_sets if s not in ("None", "N/A", "")]
+
+    if ideal_sets:
+        max_pieces = max((arts.get("sets", {}).get(s, 0) for s in ideal_sets), default=0)
+        if max_pieces < 4:
+            artifact_issues.append(f"Complete 4pc {' or '.join(ideal_sets)} ({max_pieces}/4)")
 
     # 4b. Check Main Stats (sands, goblet, circlet)
     current_main_stats = arts.get("main_stats", {})
@@ -78,12 +82,13 @@ def evaluate_character(current: dict, target: dict) -> dict:
                     f"{slot.capitalize()} ({actual_stat} -> {' / '.join(valid_stats)})"
                 )
 
-    # 4c. Check Target Stats
+    # 4c. Check Target Stats (with 2% tolerance on percentage stats)
     current_stats = current.get("stats", {})
     for stat, goal in target.get("target_stats", {}).items():
         if goal > 0:
             value = current_stats.get(stat, 0)
-            if value < goal:
+            tolerance = 2.0 if stat in ("crit_rate", "crit_dmg", "energy_recharge") else 0
+            if value < (goal - tolerance):
                 artifact_issues.append(f"Increase {stat} ({value} / {goal})")
 
     artifacts_ok = len(artifact_issues) == 0
