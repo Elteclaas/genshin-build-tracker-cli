@@ -40,8 +40,7 @@ A diferencia de los escáneres completos de inventario o calculadoras complejas 
 
 ## 📸 Vista previa
 
-> *(Opcional: sube una captura de tu terminal llamada `preview.png` — recuerda tapar tu UID si prefieres privacidad).*
-<!-- ![Vista previa en terminal](preview.png) -->
+![Vista previa en terminal](preview.png)
 
 ---
 
