@@ -8,17 +8,58 @@ from enka_reader import fetch_showcase_characters
 
 load_dotenv()
 
+CONFIG_FILE = "config.json"
 
-def get_uid() -> int:
+
+def load_saved_uid() -> int | None:
+    """Loads the last saved UID from config.json (or .env as fallback)."""
+    if os.path.exists(CONFIG_FILE):
+        try:
+            with open(CONFIG_FILE, "r", encoding="utf-8") as f:
+                data = json.load(f)
+                uid = str(data.get("uid", "")).strip()
+                if uid.isdigit():
+                    return int(uid)
+        except Exception:
+            pass
+
     uid_env = os.getenv("GENSHIN_UID", "").strip()
     if uid_env.isdigit():
         return int(uid_env)
-    return int(input("Enter your Genshin Impact UID: ").strip())
+    return None
+
+
+def save_uid(uid: int):
+    """Saves the UID locally for future runs."""
+    with open(CONFIG_FILE, "w", encoding="utf-8") as f:
+        json.dump({"uid": uid}, f, indent=2)
+
+
+def get_uid() -> int:
+    saved_uid = load_saved_uid()
+
+    while True:
+        if saved_uid is not None:
+            user_input = input(
+                f"Saved UID: {saved_uid} | Press Enter to use it, or enter a new UID: "
+            ).strip()
+            if user_input == "":
+                save_uid(saved_uid)
+                return saved_uid
+        else:
+            user_input = input("Enter your Genshin Impact UID: ").strip()
+
+        if user_input.isdigit():
+            new_uid = int(user_input)
+            save_uid(new_uid)
+            return new_uid
+
+        print("❌ Invalid UID. Please enter numbers only.\n")
 
 
 async def main():
     uid = get_uid()
-    print("🚀 Fetching Genshin Impact showcase...\n")
+    print("\n🚀 Fetching Genshin Impact showcase...\n")
 
     try:
         nickname, characters = await fetch_showcase_characters(uid)
